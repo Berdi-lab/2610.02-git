@@ -1,15 +1,31 @@
-import java.util.Scanner;
-
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        ParkingLot lot = new ParkingLot(2);
+        ParkingSpot s1 = new ParkingSpot("A-1", 600);
+        ParkingSpot s2 = new ParkingSpot("A-2");
 
-        int a = scanner.nextInt();
-        int b = scanner.nextInt();
-        int c = scanner.nextInt();
+        lot.add(s1);
+        lot.add(s2);
+        System.out.println("Add when full: " + lot.add(new ParkingSpot("A-3")));
 
-        System.out.println(a);
-        System.out.println(b);
-        System.out.println(c);
+        s1.occupy();
+        System.out.println("All spots:");
+        lot.printAll();
+
+        System.out.println("Cost for 2h (A-1): " + s1.calculateCost(2));
+        System.out.println("Average price: " + lot.averagePrice());
+        System.out.println("Free spots: " + lot.countFree());
+        System.out.println("Find ID 1: " + lot.findById(s1.getId()));
+
+        s1.release();
+        lot.removeById(s2.getId());
+        System.out.println("After remove:");
+        lot.printAll();
+
+        try {
+            new ParkingSpot("B-1", -100);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Rejected: " + e.getMessage());
+        }
     }
-}//yvyvivtyyk//
+}
